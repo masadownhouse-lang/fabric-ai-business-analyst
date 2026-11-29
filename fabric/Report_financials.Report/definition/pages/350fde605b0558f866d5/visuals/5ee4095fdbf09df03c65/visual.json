@@ -5,7 +5,7 @@
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 284.28571428571428,
+    "height": 411.42857142857144,
     "width": 1257.1428571428571,
     "tabOrder": 0
   },
@@ -43,7 +43,7 @@
               },
               "queryRef": "gold_kpis.PostingMonth",
               "nativeQueryRef": "PostingMonth",
-              "active": false
+              "active": true
             }
           ]
         },
@@ -78,14 +78,14 @@
                           "Entity": "gold_kpis"
                         }
                       },
-                      "Property": "EBITDA"
+                      "Property": "COGS"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(gold_kpis.EBITDA)",
-              "nativeQueryRef": "Sum of EBITDA"
+              "queryRef": "Sum(gold_kpis.COGS)",
+              "nativeQueryRef": "Sum of COGS"
             },
             {
               "field": {
@@ -97,14 +97,14 @@
                           "Entity": "gold_kpis"
                         }
                       },
-                      "Property": "COGS"
+                      "Property": "EBITDA"
                     }
                   },
                   "Function": 0
                 }
               },
-              "queryRef": "Sum(gold_kpis.COGS)",
-              "nativeQueryRef": "Sum of COGS"
+              "queryRef": "Sum(gold_kpis.EBITDA)",
+              "nativeQueryRef": "Sum of EBITDA"
             },
             {
               "field": {
@@ -178,6 +178,18 @@
               "gold_kpis.PostingYear"
             ],
             "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_kpis"
+                    }
+                  },
+                  "Property": "PostingYear"
+                }
+              }
+            ],
             "isPinned": true
           },
           {
@@ -188,7 +200,20 @@
             "isPinned": true
           }
         ],
-        "root": {}
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "2026L"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
       }
     ],
     "objects": {

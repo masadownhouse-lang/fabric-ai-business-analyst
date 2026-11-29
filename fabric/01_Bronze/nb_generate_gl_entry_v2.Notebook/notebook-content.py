@@ -34,20 +34,32 @@ from pyspark.sql.window import Window
 
 print("Generating General Ledger Entries...")
 
-# READ FACTS
+# READ DATA
 
 df_sales = spark.read.table(
     "silver_lakehouse.dbo.f_sales_invoice_line"
 )
 
-df_purchase = spark.read.table(
-    "silver_lakehouse.dbo.f_purchase_invoice_line"
+df_item = spark.read.table(
+    "silver_lakehouse.dbo.d_item"
 )
 
-# SALES -> REVENUE
+# ENRICH SALES WITH ITEM COSTS
+
+df_sales_enriched = (
+    df_sales.alias("s")
+    .join(
+        df_item.alias("i"),
+        col("s.ItemKey") == col("i.ItemKey"),
+        "left"
+    )
+    .drop(df_item["ItemKey"])
+)
+
+# REVENUE
 
 sales_gl = (
-    df_sales
+    df_sales_enriched
     .withColumn(
         "PostingDate",
         to_date(col("InvoiceDate"))
@@ -66,7 +78,7 @@ sales_gl = (
     )
     .withColumn(
         "Amount",
-        col("NetAmount")
+        round(col("NetAmount"), 2)
     )
     .select(
         "PostingDate",
@@ -77,58 +89,70 @@ sales_gl = (
         "ItemKey",
         "Amount"
     )
+    .withColumn(
+        "SupplierKey",
+        lit(None).cast("int")
+    )
 )
 
-# PURCHASE -> COGS
+# COGS
 
-purchase_gl = (
-    df_purchase
+cogs_gl = (
+    df_sales_enriched
     .withColumn(
         "PostingDate",
         to_date(col("InvoiceDate"))
     )
     .withColumn(
         "AccountKey",
-        when(
-            col("ItemKey").isin([1,2,3,4,5,6,7,8,9]),
-            lit(7)
-        ).otherwise(lit(8))
+        lit(7)
     )
     .withColumn(
         "DocumentType",
-        lit("PURCHASE")
+        lit("COGS")
     )
     .withColumn(
         "DocumentNumber",
-        col("PurchaseInvoiceNumber")
+        concat(
+            lit("COGS-"),
+            col("SalesInvoiceNumber")
+        )
     )
     .withColumn(
         "Amount",
-        col("LineAmount") * -1
+        round(
+            col("Quantity")
+            * col("StandardCost")
+            * -1,
+            2
+        )
     )
     .select(
         "PostingDate",
         "DocumentNumber",
         "DocumentType",
         "AccountKey",
-        "SupplierKey",
+        "CustomerKey",
         "ItemKey",
         "Amount"
+    )
+    .withColumn(
+        "SupplierKey",
+        lit(None).cast("int")
     )
 )
 
 # OPERATING EXPENSES
-# 5% OF SALES AS OPERATING COST
 
 opex_gl = (
-    df_sales
+    df_sales_enriched
     .withColumn(
         "PostingDate",
         to_date(col("InvoiceDate"))
     )
     .withColumn(
         "AccountKey",
-        lit(20)
+        lit(18)
     )
     .withColumn(
         "DocumentType",
@@ -157,28 +181,6 @@ opex_gl = (
         "ItemKey",
         "Amount"
     )
-)
-
-# STANDARDIZE STRUCTURE
-
-sales_gl = (
-    sales_gl
-    .withColumn(
-        "SupplierKey",
-        lit(None).cast("int")
-    )
-)
-
-purchase_gl = (
-    purchase_gl
-    .withColumn(
-        "CustomerKey",
-        lit(None).cast("int")
-    )
-)
-
-opex_gl = (
-    opex_gl
     .withColumn(
         "SupplierKey",
         lit(None).cast("int")
@@ -189,14 +191,17 @@ opex_gl = (
 
 df_gl = (
     sales_gl
-    .unionByName(purchase_gl)
+    .unionByName(cogs_gl)
     .unionByName(opex_gl)
 )
 
 # GL ENTRY NUMBER
 
 window_spec = Window.orderBy(
-    "PostingDate"
+    "PostingDate",
+    "DocumentNumber",
+    "DocumentType",
+    "ItemKey"
 )
 
 df_gl = (
@@ -207,7 +212,7 @@ df_gl = (
     )
 )
 
-# REORDER
+# FINAL STRUCTURE
 
 df_gl = (
     df_gl.select(
@@ -223,7 +228,7 @@ df_gl = (
     )
 )
 
-# WRITE
+# WRITE TABLE
 
 spark.sql("""
 DROP TABLE IF EXISTS f_gl_entry
@@ -237,11 +242,23 @@ DROP TABLE IF EXISTS f_gl_entry
     .saveAsTable("f_gl_entry")
 )
 
+# SUMMARY
+
+row_count = df_gl.count()
+
 print("=" * 60)
 print("GL GENERATION COMPLETED")
 print("=" * 60)
-print(f"Rows Generated : {df_gl.count()}")
+print(f"Rows Generated : {row_count}")
 print("=" * 60)
+
+display(
+    df_gl.groupBy("AccountKey")
+    .agg(
+        round(sum("Amount"), 2).alias("Amount")
+    )
+    .orderBy("AccountKey")
+)
 
 # METADATA ********************
 

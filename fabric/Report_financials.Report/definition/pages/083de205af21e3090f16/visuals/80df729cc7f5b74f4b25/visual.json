@@ -3,10 +3,10 @@
   "name": "80df729cc7f5b74f4b25",
   "position": {
     "x": 0,
-    "y": 0,
+    "y": 28.75,
     "z": 0,
-    "height": 496.66666666666669,
-    "width": 825,
+    "height": 512.5,
+    "width": 697.5,
     "tabOrder": 0
   },
   "visual": {
@@ -15,6 +15,21 @@
       "queryState": {
         "Rows": {
           "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_financials"
+                    }
+                  },
+                  "Property": "PostingYear"
+                }
+              },
+              "queryRef": "gold_financials.PostingYear",
+              "nativeQueryRef": "PostingYear",
+              "active": true
+            },
             {
               "field": {
                 "Column": {
@@ -56,20 +71,6 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Operating Expenses"
-                }
-              },
-              "queryRef": "_Measures.Operating Expenses",
-              "nativeQueryRef": "Operating Expenses"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
                   "Property": "COGS"
                 }
               },
@@ -84,11 +85,12 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Gross Margin"
+                  "Property": "Operating Expenses"
                 }
               },
-              "queryRef": "_Measures.Gross Margin",
-              "nativeQueryRef": "Gross Margin"
+              "queryRef": "_Measures.Operating Expenses",
+              "nativeQueryRef": "OPEX",
+              "displayName": "OPEX"
             },
             {
               "field": {
@@ -103,6 +105,20 @@
               },
               "queryRef": "_Measures.EBITDA",
               "nativeQueryRef": "EBITDA"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Gross Margin"
+                }
+              },
+              "queryRef": "_Measures.Gross Margin",
+              "nativeQueryRef": "Gross Margin"
             },
             {
               "field": {
@@ -130,6 +146,25 @@
         "levels": [
           {
             "queryRefs": [
+              "gold_financials.PostingYear"
+            ],
+            "isCollapsed": true,
+            "identityKeys": [
+              {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_financials"
+                    }
+                  },
+                  "Property": "PostingYear"
+                }
+              }
+            ],
+            "isPinned": true
+          },
+          {
+            "queryRefs": [
               "gold_financials.PostingMonth"
             ],
             "isCollapsed": true,
@@ -148,7 +183,20 @@
             "isPinned": true
           }
         ],
-        "root": {}
+        "root": {
+          "children": [
+            {
+              "identityValues": [
+                {
+                  "Literal": {
+                    "Value": "2026L"
+                  }
+                }
+              ],
+              "isToggled": true
+            }
+          ]
+        }
       }
     ],
     "objects": {
