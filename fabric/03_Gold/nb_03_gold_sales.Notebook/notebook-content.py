@@ -25,11 +25,14 @@
 
 # CELL ********************
 
+
 from pyspark.sql.functions import *
 
 print("Generating Gold Sales...")
 
-# READ SILVER TABLES
+# ============================================================
+# 1. READ SILVER TABLES
+# ============================================================
 
 df_sales = spark.read.table(
     "silver_lakehouse.dbo.f_sales_invoice_line"
@@ -43,7 +46,49 @@ df_customer = spark.read.table(
     "silver_lakehouse.dbo.d_customer"
 )
 
-# JOIN DIMENSIONS
+# ============================================================
+# 2. SOURCE ROW COUNT
+# ============================================================
+
+sales_source_count = df_sales.count()
+
+print(f"Source Sales Rows: {sales_source_count}")
+
+# ============================================================
+# 3. CHECK DIMENSION DUPLICATES
+# ============================================================
+
+def check_duplicate_keys(df, key, table_name):
+
+    duplicates = (
+        df.groupBy(key)
+        .count()
+        .filter(col("count") > 1)
+    )
+
+    duplicate_count = duplicates.count()
+
+    if duplicate_count > 0:
+
+        print(f"ERROR: Duplicate keys found in {table_name}")
+
+        display(duplicates)
+
+        raise ValueError(
+            f"Duplicate keys detected in {table_name}. "
+            f"Join aborted to prevent row multiplication."
+        )
+
+    print(f"{table_name}: No duplicate keys found")
+
+
+check_duplicate_keys(df_item, "ItemKey", "d_item")
+
+check_duplicate_keys(df_customer, "CustomerKey", "d_customer")
+
+# ============================================================
+# 4. JOIN DIMENSIONS
+# ============================================================
 
 df_gold = (
     df_sales.alias("s")
@@ -59,10 +104,32 @@ df_gold = (
     )
 )
 
-# MONTHLY SALES MODEL
+# ============================================================
+# 5. VALIDATE JOIN ROW COUNT
+# ============================================================
+
+sales_join_count = df_gold.count()
+
+if sales_join_count != sales_source_count:
+
+    raise ValueError(
+        f"Join row count mismatch! "
+        f"Source: {sales_source_count}, "
+        f"After Join: {sales_join_count}"
+    )
+
+print("Join row count validation passed.")
+
+# ============================================================
+# 6. MONTHLY SALES MODEL
+# ============================================================
 
 df_gold = (
     df_gold
+    .withColumn(
+        "InvoiceDate",
+        to_date(col("InvoiceDate"))
+    )
     .withColumn(
         "SalesYear",
         year(col("InvoiceDate"))
@@ -73,7 +140,9 @@ df_gold = (
     )
 )
 
-# AGGREGATE
+# ============================================================
+# 7. AGGREGATE
+# ============================================================
 
 df_gold = (
     df_gold
@@ -86,17 +155,15 @@ df_gold = (
         "CategoryLevel2"
     )
     .agg(
-        round(sum("Quantity"), 0).alias("Quantity"),
+        sum("Quantity").alias("Quantity"),
         round(sum("NetAmount"), 2).alias("Revenue"),
         round(sum("DiscountAmount"), 2).alias("DiscountAmount")
     )
 )
 
-# WRITE GOLD
-
-spark.sql("""
-DROP TABLE IF EXISTS gold_sales
-""")
+# ============================================================
+# 8. WRITE GOLD
+# ============================================================
 
 (
     df_gold.write
@@ -106,15 +173,21 @@ DROP TABLE IF EXISTS gold_sales
     .saveAsTable("gold_sales")
 )
 
-# SUMMARY
+# ============================================================
+# 9. SUMMARY
+# ============================================================
 
 row_count = df_gold.count()
 
 print("=" * 60)
 print("GOLD SALES COMPLETED")
 print("=" * 60)
-print(f"Rows Generated : {row_count}")
+print(f"Source Rows     : {sales_source_count}")
+print(f"Joined Rows     : {sales_join_count}")
+print(f"Gold Rows       : {row_count}")
 print("=" * 60)
+
+display(df_gold)
 
 
 # METADATA ********************

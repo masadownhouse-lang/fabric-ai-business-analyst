@@ -29,12 +29,15 @@
 
 # CELL ********************
 
+
 from pyspark.sql.functions import *
 from pyspark.sql.types import IntegerType
 
 print("Starting Gold Financials generation...")
 
-# READ SILVER TABLES
+# ============================================================
+# 1. READ SILVER TABLES
+# ============================================================
 
 df_gl = spark.read.table(
     "silver_lakehouse.dbo.f_gl_entry"
@@ -44,31 +47,70 @@ df_coa = spark.read.table(
     "silver_lakehouse.dbo.d_chart_of_accounts"
 )
 
-# NORMALIZE ACCOUNTKEY DATATYPE
+# ============================================================
+# 2. SOURCE ROW COUNT
+# ============================================================
 
-df_gl = (
-    df_gl
-    .withColumn(
-        "AccountKey",
-        col("AccountKey").cast(IntegerType())
-    )
+gl_source_count = df_gl.count()
+
+print(f"Source GL Rows: {gl_source_count}")
+
+# ============================================================
+# 3. NORMALIZE ACCOUNTKEY DATATYPE
+# ============================================================
+
+df_gl = df_gl.withColumn(
+    "AccountKey",
+    col("AccountKey").cast(IntegerType())
 )
 
-df_coa = (
+df_coa = df_coa.withColumn(
+    "AccountKey",
+    col("AccountKey").cast(IntegerType())
+)
+
+# ============================================================
+# 4. CHECK CHART OF ACCOUNTS DUPLICATES
+# ============================================================
+
+duplicates = (
     df_coa
-    .withColumn(
-        "AccountKey",
-        col("AccountKey").cast(IntegerType())
-    )
+    .groupBy("AccountKey")
+    .count()
+    .filter(col("count") > 1)
 )
 
-# DATE ATTRIBUTES
+duplicate_count = duplicates.count()
+
+if duplicate_count > 0:
+
+    print("ERROR: Duplicate AccountKey values found!")
+
+    display(duplicates)
+
+    raise ValueError(
+        "Duplicate AccountKey values in d_chart_of_accounts. "
+        "Join aborted to prevent GL row multiplication."
+    )
+
+print("Chart of Accounts duplicate check passed.")
+
+# ============================================================
+# 5. DATE ATTRIBUTES
+# ============================================================
 
 df_gl = (
     df_gl
     .withColumn(
         "PostingDate",
         to_date(col("PostingDate"))
+    )
+    .withColumn(
+        "PostingDateKey",
+        date_format(
+            col("PostingDate"),
+            "yyyyMMdd"
+        ).cast(IntegerType())
     )
     .withColumn(
         "PostingYear",
@@ -80,7 +122,9 @@ df_gl = (
     )
 )
 
-# JOIN CHART OF ACCOUNTS
+# ============================================================
+# 6. JOIN CHART OF ACCOUNTS
+# ============================================================
 
 df_gold = (
     df_gl.alias("gl")
@@ -91,7 +135,25 @@ df_gold = (
     )
 )
 
-# HANDLE MISSING COA MATCHES
+# ============================================================
+# 7. VALIDATE JOIN ROW COUNT
+# ============================================================
+
+gl_join_count = df_gold.count()
+
+if gl_join_count != gl_source_count:
+
+    raise ValueError(
+        f"GL join row count mismatch! "
+        f"Source: {gl_source_count}, "
+        f"After Join: {gl_join_count}"
+    )
+
+print("GL join row count validation passed.")
+
+# ============================================================
+# 8. HANDLE MISSING COA MATCHES
+# ============================================================
 
 df_gold = (
     df_gold
@@ -118,34 +180,37 @@ df_gold = (
     )
 )
 
-# SELECT FINAL STRUCTURE
+# ============================================================
+# 9. SELECT FINAL GOLD STRUCTURE
+# ============================================================
 
-df_gold = (
-    df_gold.select(
-        "GLEntryNumber",
+df_gold = df_gold.select(
+    "GLEntryNumber",
 
-        "PostingDate",
-        "PostingYear",
-        "PostingMonth",
+    "PostingDate",
+    "PostingDateKey",
+    "PostingYear",
+    "PostingMonth",
 
-        "DocumentNumber",
-        "DocumentType",
+    "DocumentNumber",
+    "DocumentType",
 
-        "CustomerKey",
-        "SupplierKey",
-        "ItemKey",
+    "CustomerKey",
+    "SupplierKey",
+    "ItemKey",
 
-        "AccountKey",
-        "AccountNumber",
-        "AccountName",
-        "AccountGroup",
-        "AccountCategory",
+    "AccountKey",
+    "AccountNumber",
+    "AccountName",
+    "AccountGroup",
+    "AccountCategory",
 
-        "Amount"
-    )
+    "Amount"
 )
 
-# VALIDATION OUTPUT
+# ============================================================
+# 10. ACCOUNT GROUP DISTRIBUTION
+# ============================================================
 
 print("=" * 60)
 print("ACCOUNT GROUP DISTRIBUTION")
@@ -161,13 +226,46 @@ display(
     .orderBy("AccountGroup")
 )
 
-# DROP OLD TABLE
+# ============================================================
+# 11. UNKNOWN ACCOUNT DIAGNOSTICS
+# ============================================================
 
-spark.sql("""
-DROP TABLE IF EXISTS gold_financials
-""")
+print("=" * 60)
+print("UNKNOWN ACCOUNT DIAGNOSTICS")
+print("=" * 60)
 
-# WRITE GOLD
+unknown_accounts = (
+    df_gold
+    .filter(
+        col("AccountGroup") == "UNKNOWN GROUP"
+    )
+    .groupBy(
+        "AccountKey",
+        "AccountNumber",
+        "AccountName"
+    )
+    .agg(
+        count("*").alias("Rows"),
+        round(sum("Amount"), 2).alias("Amount")
+    )
+    .orderBy("AccountKey")
+)
+
+unknown_count = (
+    df_gold
+    .filter(
+        col("AccountGroup") == "UNKNOWN GROUP"
+    )
+    .count()
+)
+
+print(f"Unknown GL Rows: {unknown_count}")
+
+display(unknown_accounts)
+
+# ============================================================
+# 12. WRITE GOLD
+# ============================================================
 
 (
     df_gold.write
@@ -177,7 +275,9 @@ DROP TABLE IF EXISTS gold_financials
     .saveAsTable("gold_financials")
 )
 
-# SUMMARY
+# ============================================================
+# 13. SUMMARY
+# ============================================================
 
 row_count = df_gold.count()
 
@@ -191,12 +291,18 @@ account_groups = (
 print("=" * 60)
 print("GOLD FINANCIALS LOAD SUMMARY")
 print("=" * 60)
-print(f"Rows Generated   : {row_count}")
-print(f"Account Groups   : {account_groups}")
-print("Load Status      : SUCCESS")
+
+print(f"Source GL Rows       : {gl_source_count}")
+print(f"Joined GL Rows       : {gl_join_count}")
+print(f"Gold Rows            : {row_count}")
+print(f"Account Groups       : {account_groups}")
+print(f"Unknown Account Rows : {unknown_count}")
+print("Load Status          : SUCCESS")
+
 print("=" * 60)
 
 display(df_gold)
+
 
 # METADATA ********************
 
