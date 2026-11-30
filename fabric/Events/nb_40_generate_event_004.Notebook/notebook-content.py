@@ -8,18 +8,14 @@
 # META   },
 # META   "dependencies": {
 # META     "lakehouse": {
-# META       "default_lakehouse": "55392c9d-8525-440b-8e37-cfddce4bb5e4",
-# META       "default_lakehouse_name": "bronze_lakehouse",
+# META       "default_lakehouse": "c7365c89-ac0d-40cd-b656-3251515fc0eb",
+# META       "default_lakehouse_name": "silver_lakehouse",
 # META       "default_lakehouse_workspace_id": "0c94de57-e2a9-43b8-b434-39b714e56a44",
 # META       "known_lakehouses": [
 # META         {
-# META           "id": "55392c9d-8525-440b-8e37-cfddce4bb5e4"
+# META           "id": "c7365c89-ac0d-40cd-b656-3251515fc0eb"
 # META         }
 # META       ]
-# META     },
-# META     "environment": {
-# META       "environmentId": "333b832c-6a0a-9cc3-480c-7bfa96ab53d2",
-# META       "workspaceId": "00000000-0000-0000-0000-000000000000"
 # META     }
 # META   }
 # META }
@@ -28,19 +24,21 @@
 
 from pyspark.sql.functions import *
 
-print("Applying Event 003 - Demand Drop")
+print("Applying Event 004 - Campaign Success")
 
-# Ready Meals
+# SOFT DRINKS
 
-affected_items = [29, 30, 31, 32]
+affected_items = [21, 22, 23, 24]
 
-# Read current sales fact
+# READ SALES
 
-df_sales = spark.read.table("f_sales_invoice_line")
+df_sales = spark.read.table(
+    "f_sales_invoice_line"
+)
 
 original_rows = df_sales.count()
 
-# Reduce volume by 35 %
+# SALES INCREASE
 
 df_sales_updated = (
     df_sales
@@ -52,19 +50,52 @@ df_sales_updated = (
             )
             &
             (
-                to_date(col("InvoiceDate")) >= lit("2026-08-01")
+                to_date(col("InvoiceDate")) >= lit("2026-04-01")
             )
             &
             (
-                to_date(col("InvoiceDate")) <= lit("2026-10-31")
+                to_date(col("InvoiceDate")) <= lit("2026-06-30")
             ),
-            round(col("Quantity") * 0.65).cast("int")
+            round(
+                col("Quantity") * 1.40
+            ).cast("int")
         )
-        .otherwise(col("Quantity"))
+        .otherwise(
+            col("Quantity")
+        )
     )
 )
 
-# Recalculate revenue
+# EXTRA CAMPAIGN DISCOUNT
+
+df_sales_updated = (
+    df_sales_updated
+    .withColumn(
+        "DiscountAmount",
+        when(
+            (
+                col("ItemKey").isin(affected_items)
+            )
+            &
+            (
+                to_date(col("InvoiceDate")) >= lit("2026-04-01")
+            )
+            &
+            (
+                to_date(col("InvoiceDate")) <= lit("2026-06-30")
+            ),
+            round(
+                col("DiscountAmount") * 1.05,
+                2
+            )
+        )
+        .otherwise(
+            col("DiscountAmount")
+        )
+    )
+)
+
+# RECALCULATE REVENUE
 
 df_sales_updated = (
     df_sales_updated
@@ -81,7 +112,7 @@ df_sales_updated = (
     )
 )
 
-# Overwrite table
+# WRITE
 
 spark.sql("""
 DROP TABLE IF EXISTS f_sales_invoice_line
@@ -95,7 +126,7 @@ DROP TABLE IF EXISTS f_sales_invoice_line
     .saveAsTable("f_sales_invoice_line")
 )
 
-# Validation
+# VALIDATION
 
 affected_rows = (
     df_sales_updated
@@ -104,22 +135,23 @@ affected_rows = (
     )
     .filter(
         to_date(col("InvoiceDate"))
-        >= lit("2026-08-01")
+        >= lit("2026-04-01")
     )
     .filter(
         to_date(col("InvoiceDate"))
-        <= lit("2026-10-31")
+        <= lit("2026-06-30")
     )
     .count()
 )
 
 print("=" * 60)
-print("EVENT 003 APPLIED")
+print("EVENT 004 APPLIED")
 print("=" * 60)
-print("Event            : Demand Drop")
-print("Category         : Ready Meals")
-print("Period           : 2026-08-01 → 2026-10-31")
-print("Volume Impact    : -35%")
+print("Event            : Campaign Success")
+print("Category         : Soft Drinks")
+print("Period           : 2026-04-01 → 2026-06-30")
+print("Volume Impact    : +40%")
+print("Discount Impact  : +5%")
 print(f"Rows Updated     : {affected_rows}")
 print(f"Total Rows       : {original_rows}")
 print("=" * 60)
