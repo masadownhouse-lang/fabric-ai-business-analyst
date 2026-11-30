@@ -1,0 +1,216 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "51e31be8f31d73f8c174",
+  "position": {
+    "x": 84,
+    "y": 28,
+    "z": 0,
+    "height": 844,
+    "width": 1836,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_item"
+                    }
+                  },
+                  "Property": "ItemKey"
+                }
+              },
+              "queryRef": "CountNonNull(d_item.ItemKey)",
+              "nativeQueryRef": "ItemKey"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_item"
+                    }
+                  },
+                  "Property": "ItemNumber"
+                }
+              },
+              "queryRef": "d_item.ItemNumber",
+              "nativeQueryRef": "ItemNumber"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_item"
+                    }
+                  },
+                  "Property": "Brand"
+                }
+              },
+              "queryRef": "d_item.Brand",
+              "nativeQueryRef": "Brand"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_item"
+                    }
+                  },
+                  "Property": "ListPrice"
+                }
+              },
+              "queryRef": "Sum(d_item.ListPrice)",
+              "nativeQueryRef": "ListPrice"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_item"
+                    }
+                  },
+                  "Property": "UnitOfMeasure"
+                }
+              },
+              "queryRef": "d_item.UnitOfMeasure",
+              "nativeQueryRef": "UnitOfMeasure"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_item"
+                    }
+                  },
+                  "Property": "ItemName"
+                }
+              },
+              "queryRef": "d_item.ItemName",
+              "nativeQueryRef": "ItemName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_item"
+                    }
+                  },
+                  "Property": "CategoryLevel1"
+                }
+              },
+              "queryRef": "d_item.CategoryLevel1",
+              "nativeQueryRef": "CategoryLevel1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_item"
+                    }
+                  },
+                  "Property": "CategoryLevel2"
+                }
+              },
+              "queryRef": "d_item.CategoryLevel2",
+              "nativeQueryRef": "CategoryLevel2"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "d_item"
+                        }
+                      },
+                      "Property": "StandardCost"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(d_item.StandardCost)",
+              "nativeQueryRef": "Sum of StandardCost"
+            },
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "d_item"
+                        }
+                      },
+                      "Property": "ShelfLifeDays"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(d_item.ShelfLifeDays)",
+              "nativeQueryRef": "Sum of ShelfLifeDays"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "d_item"
+                    }
+                  },
+                  "Property": "IsActive"
+                }
+              },
+              "queryRef": "d_item.IsActive",
+              "nativeQueryRef": "IsActive"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,117 @@
+table d_item
+	lineageTag: b5f70f39-2a02-49e8-9690-4589cf735440
+	sourceLineageTag: [dbo].[d_item]
+
+	column ItemKey
+		dataType: int64
+		formatString: 0
+		lineageTag: eb6f8b55-1c36-4118-a14d-554a4b77ea1c
+		sourceLineageTag: ItemKey
+		summarizeBy: none
+		sourceColumn: ItemKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNumber
+		dataType: string
+		lineageTag: 73903363-bb37-4633-adb4-cbbed132851c
+		sourceLineageTag: ItemNumber
+		summarizeBy: none
+		sourceColumn: ItemNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		lineageTag: 4e41a206-12a3-4ea9-a3a7-aa4d02232c00
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 27a081b2-ec16-44c7-9a33-4ebcb8c12071
+		sourceLineageTag: Brand
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryLevel1
+		dataType: string
+		lineageTag: a19778d1-118c-41c6-b441-5f21fa162627
+		sourceLineageTag: CategoryLevel1
+		summarizeBy: none
+		sourceColumn: CategoryLevel1
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryLevel2
+		dataType: string
+		lineageTag: 8587a75f-2c4c-4b98-aac1-a20556d334e7
+		sourceLineageTag: CategoryLevel2
+		summarizeBy: none
+		sourceColumn: CategoryLevel2
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitOfMeasure
+		dataType: string
+		lineageTag: d33646e3-ca6e-40a4-9613-5f3e825516e4
+		sourceLineageTag: UnitOfMeasure
+		summarizeBy: none
+		sourceColumn: UnitOfMeasure
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShelfLifeDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 3b64c469-dc68-4f3d-a90e-8e0b9bdd169a
+		sourceLineageTag: ShelfLifeDays
+		summarizeBy: none
+		sourceColumn: ShelfLifeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardCost
+		dataType: double
+		lineageTag: ae0c14f7-edb4-4d11-a7b6-3c6e2f2cac69
+		sourceLineageTag: StandardCost
+		summarizeBy: none
+		sourceColumn: StandardCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ListPrice
+		dataType: double
+		lineageTag: 905cab7f-57c4-425f-b372-7b1ad27a9559
+		sourceLineageTag: ListPrice
+		summarizeBy: none
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 82fd3a49-1eac-4870-b7a9-5ea1ebee6c17
+		sourceLineageTag: IsActive
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	partition d_item = entity
+		mode: directLake
+		source
+			entityName: d_item
+			schemaName: dbo
+			expressionSource: 'DirectLake - silver_lakehouse'
+

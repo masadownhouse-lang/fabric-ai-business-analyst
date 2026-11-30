@@ -18,4 +18,6 @@ ref table d_date
 ref table gold_sales
 ref table gold_kpis
 ref table f_gl_entry
+ref table d_item
+ref table f_sales_invoice_line
 
