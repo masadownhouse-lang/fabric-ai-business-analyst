@@ -1,0 +1,76 @@
+table gold_d_warehouse
+	lineageTag: 7e1f9ec8-b888-4d61-926b-c47b37af422c
+	sourceLineageTag: [dbo].[gold_d_warehouse]
+
+	column WarehouseKey
+		dataType: int64
+		formatString: 0
+		lineageTag: cef998fd-b397-4495-9b5f-4d51c893e4cb
+		sourceLineageTag: WarehouseKey
+		summarizeBy: none
+		sourceColumn: WarehouseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseCode
+		dataType: string
+		lineageTag: 549b07c0-8c91-413a-a760-4306bd77fca1
+		sourceLineageTag: WarehouseCode
+		summarizeBy: none
+		sourceColumn: WarehouseCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseName
+		dataType: string
+		lineageTag: 1f28faf4-80f1-4b5f-80e4-632f65c80bfb
+		sourceLineageTag: WarehouseName
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 6bd5de17-79f9-476a-a153-4859de80b47c
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: d6f13dc9-d516-449c-abd9-83c1594bd704
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseType
+		dataType: string
+		lineageTag: 6e0ea364-8b91-49f8-9a72-d90980067252
+		sourceLineageTag: WarehouseType
+		summarizeBy: none
+		sourceColumn: WarehouseType
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a8e5543f-dc3f-40e9-9248-fc8f19734d37
+		sourceLineageTag: IsActive
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_d_warehouse = entity
+		mode: directLake
+		source
+			entityName: gold_d_warehouse
+			schemaName: dbo
+			expressionSource: 'DirectLake - gold_lakehouse'
+

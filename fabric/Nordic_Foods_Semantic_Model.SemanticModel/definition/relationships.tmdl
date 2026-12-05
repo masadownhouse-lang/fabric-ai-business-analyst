@@ -1,0 +1,68 @@
+relationship 12dc763d-50f1-ff3f-8cb1-9e3ebf747deb
+	fromColumn: gold_sales_detail.InvoiceDateKey
+	toColumn: gold_d_date.DateKey
+
+relationship 0306cd73-5c27-3a8d-93b3-65c7395406ea
+	fromColumn: gold_sales_detail.CustomerKey
+	toColumn: gold_d_customer.CustomerKey
+
+relationship a4f035cf-22b8-3e02-0c12-f5527c6677d3
+	fromColumn: gold_sales_detail.ItemKey
+	toColumn: gold_d_item.ItemKey
+
+relationship 6298694b-6cc0-4140-13d2-61342b57706c
+	fromColumn: gold_sales_detail.ItemKey
+	toColumn: gold_d_lot.ItemKey
+
+relationship 098b8845-28b3-0d39-ae9c-0e745c5a8f7c
+	fromColumn: gold_sales_detail.WarehouseKey
+	toColumn: gold_d_warehouse.WarehouseKey
+
+relationship 7f821bb4-fbc6-e6c9-2329-60dc3ed6401e
+	fromColumn: gold_purchasing.PurchaseDateKey
+	toColumn: gold_d_date.DateKey
+
+relationship 99aae0e1-3c6f-0adc-22b1-3ffa5dec17a5
+	fromColumn: gold_purchasing.SupplierKey
+	toColumn: gold_d_supplier.SupplierKey
+
+relationship ef4f53a0-8f8f-f345-267c-dd7959726ad3
+	fromColumn: gold_purchasing.ItemKey
+	toColumn: gold_d_item.ItemKey
+
+relationship 827ca9a2-79ea-676d-a918-af67db6fbd62
+	fromColumn: gold_purchasing.WarehouseKey
+	toColumn: gold_d_warehouse.WarehouseKey
+
+relationship fafae326-a0cf-a98b-d521-83ede6821c7b
+	fromColumn: gold_financials.PostingDateKey
+	toColumn: gold_d_date.DateKey
+
+relationship 5b3c822f-ae88-75eb-29ca-3d669913a6e4
+	fromColumn: gold_financials.AccountKey
+	toColumn: gold_d_chart_of_accounts.AccountKey
+
+relationship 1cffd087-b2f6-4cfd-fec1-d7e5d96cedb5
+	fromColumn: gold_financials.ItemKey
+	toColumn: gold_d_item.ItemKey
+
+relationship 2e3d90ae-741c-5de7-df93-fb07006cd0dd
+	fromColumn: gold_financials.CustomerKey
+	toColumn: gold_d_customer.CustomerKey
+
+relationship e1f33fdf-24c2-2e64-40cc-b7fc2a3faf34
+	fromColumn: gold_financials.SupplierKey
+	toColumn: gold_d_supplier.SupplierKey
+
+relationship 1f58f329-27ad-0878-a07f-67d791f85440
+	fromColumn: gold_inventory.ItemKey
+	toColumn: gold_d_item.ItemKey
+
+relationship da4658b7-ff6f-9c22-4067-49b10391afca
+	fromColumn: gold_inventory.ItemKey
+	toColumn: gold_d_lot.ItemKey
+
+relationship 05dbc75d-e273-c559-cf46-20e9fd40d52b
+	fromColumn: gold_inventory.WarehouseKey
+	toColumn: gold_d_warehouse.WarehouseKey
+

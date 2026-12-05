@@ -1,0 +1,133 @@
+table gold_sales_detail
+	lineageTag: 3609fc7a-e508-4bd1-9166-e243f18b135e
+	sourceLineageTag: [dbo].[gold_sales_detail]
+
+	column SalesInvoiceNumber
+		dataType: string
+		lineageTag: efdbbe72-12b9-4ab4-bf0b-e4530595ac07
+		sourceLineageTag: SalesInvoiceNumber
+		summarizeBy: none
+		sourceColumn: SalesInvoiceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SalesInvoiceLineNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 967b4088-e3f7-4693-bef3-bce29d3e2f39
+		sourceLineageTag: SalesInvoiceLineNumber
+		summarizeBy: sum
+		sourceColumn: SalesInvoiceLineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7280214c-cd25-4553-a80d-b0a7f80c5cbe
+		sourceLineageTag: InvoiceDate
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: cff5a37a-22d7-43a4-9e2a-1b1992f7d136
+		sourceLineageTag: InvoiceDateKey
+		summarizeBy: none
+		sourceColumn: InvoiceDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e37a8100-c34d-48bd-bb67-5541d550ae66
+		sourceLineageTag: CustomerKey
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 8048743c-cd0e-4443-9e65-3e504c0b86d2
+		sourceLineageTag: ItemKey
+		summarizeBy: none
+		sourceColumn: ItemKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 5107df37-f1f6-4fa2-89a4-933584c6926f
+		sourceLineageTag: LotKey
+		summarizeBy: count
+		sourceColumn: LotKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseKey
+		dataType: int64
+		formatString: 0
+		lineageTag: e448ab70-a089-4554-bf08-ba34cc0ff64b
+		sourceLineageTag: WarehouseKey
+		summarizeBy: none
+		sourceColumn: WarehouseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 29afc03b-61aa-4172-ad8a-1a1024537824
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitPrice
+		dataType: double
+		lineageTag: 02898f73-a450-4884-871e-e00d965eb2ac
+		sourceLineageTag: UnitPrice
+		summarizeBy: sum
+		sourceColumn: UnitPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DiscountAmount
+		dataType: double
+		lineageTag: de729906-cbe3-4c44-b138-5e442278f5c3
+		sourceLineageTag: DiscountAmount
+		summarizeBy: sum
+		sourceColumn: DiscountAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column NetAmount
+		dataType: double
+		lineageTag: f443b83a-c0da-45a1-a93b-57063777c193
+		sourceLineageTag: NetAmount
+		summarizeBy: sum
+		sourceColumn: NetAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition gold_sales_detail = entity
+		mode: directLake
+		source
+			entityName: gold_sales_detail
+			schemaName: dbo
+			expressionSource: 'DirectLake - gold_lakehouse'
+

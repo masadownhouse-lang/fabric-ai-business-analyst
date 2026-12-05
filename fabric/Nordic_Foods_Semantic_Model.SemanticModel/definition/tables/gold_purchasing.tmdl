@@ -1,0 +1,195 @@
+table gold_purchasing
+	lineageTag: 927d4aca-6957-4d99-9180-673d59bd265c
+	sourceLineageTag: [dbo].[gold_purchasing]
+
+	column PurchaseInvoiceNumber
+		dataType: string
+		lineageTag: c900ff72-c10b-41ce-9740-dca3c4bb852d
+		sourceLineageTag: PurchaseInvoiceNumber
+		summarizeBy: none
+		sourceColumn: PurchaseInvoiceNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseInvoiceLineNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: d9043ecd-fd6c-4404-a801-6cae533cf490
+		sourceLineageTag: PurchaseInvoiceLineNumber
+		summarizeBy: sum
+		sourceColumn: PurchaseInvoiceLineNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column InvoiceDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5c7c09fa-ae23-44df-8196-5dc21d1e3625
+		sourceLineageTag: InvoiceDate
+		summarizeBy: none
+		sourceColumn: InvoiceDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseYear
+		dataType: int64
+		formatString: 0
+		lineageTag: cfae30bc-f820-4584-882e-ed59c41de09b
+		sourceLineageTag: PurchaseYear
+		summarizeBy: sum
+		sourceColumn: PurchaseYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: f21360fb-3ab6-460d-9ec5-6a94db81c86d
+		sourceLineageTag: PurchaseMonth
+		summarizeBy: sum
+		sourceColumn: PurchaseMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column PurchaseDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 337e7e56-e3f9-499f-be5f-77b06e101041
+		sourceLineageTag: PurchaseDateKey
+		summarizeBy: none
+		sourceColumn: PurchaseDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierKey
+		dataType: int64
+		formatString: 0
+		lineageTag: d4e4f781-35d0-431c-97ab-77ed9ffacace
+		sourceLineageTag: SupplierKey
+		summarizeBy: none
+		sourceColumn: SupplierKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierName
+		dataType: string
+		lineageTag: 23fc0f54-5283-471b-80e5-5d0dd0f0ac5c
+		sourceLineageTag: SupplierName
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemKey
+		dataType: int64
+		formatString: 0
+		lineageTag: fc1810e0-3ce1-49ac-8039-82d6f1a3e1e5
+		sourceLineageTag: ItemKey
+		summarizeBy: none
+		sourceColumn: ItemKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNumber
+		dataType: string
+		lineageTag: 1c42cbcd-15fc-4889-b306-615a1b137a67
+		sourceLineageTag: ItemNumber
+		summarizeBy: none
+		sourceColumn: ItemNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		lineageTag: 8ebbda32-7e18-4fa7-966e-b161aab16560
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 4242c7be-59d7-4b33-829a-784fe7b9fc6a
+		sourceLineageTag: Brand
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryLevel1
+		dataType: string
+		lineageTag: 48b20807-50a8-4f76-858c-36af3314901e
+		sourceLineageTag: CategoryLevel1
+		summarizeBy: none
+		sourceColumn: CategoryLevel1
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryLevel2
+		dataType: string
+		lineageTag: 21885327-0801-486d-a630-c108d79e954b
+		sourceLineageTag: CategoryLevel2
+		summarizeBy: none
+		sourceColumn: CategoryLevel2
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f019eec-a177-4e01-952a-e8bd5ae634a5
+		sourceLineageTag: WarehouseKey
+		summarizeBy: none
+		sourceColumn: WarehouseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseName
+		dataType: string
+		lineageTag: 6d394371-dbd4-4161-8c4e-ad4eb9fc0847
+		sourceLineageTag: WarehouseName
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: cdc4ee84-665f-46aa-837c-63a5233309f9
+		sourceLineageTag: Quantity
+		summarizeBy: sum
+		sourceColumn: Quantity
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitCost
+		dataType: double
+		lineageTag: 9bf1b912-61d6-44ac-bfd1-64ac368c6179
+		sourceLineageTag: UnitCost
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LineAmount
+		dataType: double
+		lineageTag: a11bf0a6-b85a-4463-b84f-2d6686a1ada4
+		sourceLineageTag: LineAmount
+		summarizeBy: sum
+		sourceColumn: LineAmount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition gold_purchasing = entity
+		mode: directLake
+		source
+			entityName: gold_purchasing
+			schemaName: dbo
+			expressionSource: 'DirectLake - gold_lakehouse'
+

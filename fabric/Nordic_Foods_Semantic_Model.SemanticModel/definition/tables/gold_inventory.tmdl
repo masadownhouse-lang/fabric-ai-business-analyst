@@ -1,0 +1,311 @@
+table gold_inventory
+	lineageTag: 397a66d5-4fab-4cc5-8baa-13bc2f16a263
+	sourceLineageTag: [dbo].[gold_inventory]
+
+	column WarehouseKey
+		dataType: int64
+		formatString: 0
+		lineageTag: dd8490ad-e978-48a0-89fd-a051d368c322
+		sourceLineageTag: WarehouseKey
+		summarizeBy: none
+		sourceColumn: WarehouseKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ba3fe71e-84a3-4bb6-9bc9-4df26757b263
+		sourceLineageTag: LotKey
+		summarizeBy: count
+		sourceColumn: LotKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 58fa8cd0-6257-4fc2-b21d-66c551adfbc6
+		sourceLineageTag: ItemKey
+		summarizeBy: none
+		sourceColumn: ItemKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column QuantityOnHand
+		dataType: double
+		lineageTag: a37f83e9-8bc7-46f9-ae20-d48189d121d1
+		sourceLineageTag: QuantityOnHand
+		summarizeBy: sum
+		sourceColumn: QuantityOnHand
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column UnitCost
+		dataType: double
+		lineageTag: 600e0dea-0aba-4b7a-98c6-f45b73e2357e
+		sourceLineageTag: UnitCost
+		summarizeBy: sum
+		sourceColumn: UnitCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column InventoryValue
+		dataType: double
+		lineageTag: 4bc6ba6e-a86b-4196-9936-5d91f46db4da
+		sourceLineageTag: InventoryValue
+		summarizeBy: sum
+		sourceColumn: InventoryValue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column SnapshotDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d6a7ec3c-cce8-48b5-a46e-ab3e097cbf6e
+		sourceLineageTag: SnapshotDate
+		summarizeBy: none
+		sourceColumn: SnapshotDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysToExpiry
+		dataType: int64
+		formatString: 0
+		lineageTag: 293d0577-e6d3-4e76-ad42-15cfe58c64be
+		sourceLineageTag: DaysToExpiry
+		summarizeBy: sum
+		sourceColumn: DaysToExpiry
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiryStatus
+		dataType: string
+		lineageTag: 29fbd25a-b09f-441e-a797-d78282989e4a
+		sourceLineageTag: ExpiryStatus
+		summarizeBy: none
+		sourceColumn: ExpiryStatus
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemNumber
+		dataType: string
+		lineageTag: 82054b6f-a2df-4663-bf12-ed7b7a079cb8
+		sourceLineageTag: ItemNumber
+		summarizeBy: none
+		sourceColumn: ItemNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemName
+		dataType: string
+		lineageTag: 1abb2e3b-c15e-401f-b22e-c02ef553fa3b
+		sourceLineageTag: ItemName
+		summarizeBy: none
+		sourceColumn: ItemName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 38eadce6-cd16-4aa9-b81c-4c27d9789992
+		sourceLineageTag: Brand
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryLevel1
+		dataType: string
+		lineageTag: a79ab43a-b285-4c0c-8535-27674ceff1db
+		sourceLineageTag: CategoryLevel1
+		summarizeBy: none
+		sourceColumn: CategoryLevel1
+
+		annotation SummarizationSetBy = Automatic
+
+	column CategoryLevel2
+		dataType: string
+		lineageTag: 34d47e53-cef9-46a1-8464-3d266df1f611
+		sourceLineageTag: CategoryLevel2
+		summarizeBy: none
+		sourceColumn: CategoryLevel2
+
+		annotation SummarizationSetBy = Automatic
+
+	column UnitOfMeasure
+		dataType: string
+		lineageTag: 404c412f-b69d-4b4d-a505-30b7dc6e24f9
+		sourceLineageTag: UnitOfMeasure
+		summarizeBy: none
+		sourceColumn: UnitOfMeasure
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShelfLifeDays
+		dataType: int64
+		formatString: 0
+		lineageTag: f449adcf-f67a-4e94-aec1-db6125f13264
+		sourceLineageTag: ShelfLifeDays
+		summarizeBy: sum
+		sourceColumn: ShelfLifeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column StandardCost
+		dataType: double
+		lineageTag: 7d131417-6764-428c-8573-f96a6fdbf2c2
+		sourceLineageTag: StandardCost
+		summarizeBy: sum
+		sourceColumn: StandardCost
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ListPrice
+		dataType: double
+		lineageTag: dec06eba-ba0f-4107-bcc8-790a07b59a12
+		sourceLineageTag: ListPrice
+		summarizeBy: sum
+		sourceColumn: ListPrice
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LotNumber
+		dataType: string
+		lineageTag: 7a99dcb0-bc44-4934-b047-1a88e6b93785
+		sourceLineageTag: LotNumber
+		summarizeBy: none
+		sourceColumn: LotNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductionDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e115c60a-055b-41a9-9810-88a6546b7859
+		sourceLineageTag: ProductionDate
+		summarizeBy: none
+		sourceColumn: ProductionDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiryDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9204f243-a450-4e8e-bf9f-57df382ba8af
+		sourceLineageTag: ExpiryDate
+		summarizeBy: none
+		sourceColumn: ExpiryDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecallFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0f9ce355-b7cc-4c77-893b-5cd9cc56e1e9
+		sourceLineageTag: RecallFlag
+		summarizeBy: none
+		sourceColumn: RecallFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecallDate
+		dataType: string
+		lineageTag: ced189f9-cf3a-4908-917e-b68b9c7a410a
+		sourceLineageTag: RecallDate
+		summarizeBy: none
+		sourceColumn: RecallDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecallReason
+		dataType: string
+		lineageTag: 0d4b46f1-10ff-457b-8e7a-d112400c98c2
+		sourceLineageTag: RecallReason
+		summarizeBy: none
+		sourceColumn: RecallReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseCode
+		dataType: string
+		lineageTag: 48b0996b-44b2-4ced-a77a-cf6153b33dd5
+		sourceLineageTag: WarehouseCode
+		summarizeBy: none
+		sourceColumn: WarehouseCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseName
+		dataType: string
+		lineageTag: 6df3fb15-dd76-4c1a-9725-0d6bc69a05cc
+		sourceLineageTag: WarehouseName
+		summarizeBy: none
+		sourceColumn: WarehouseName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 39fd6200-e5b1-479b-87ae-108add4ea2a3
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column City
+		dataType: string
+		lineageTag: e37ad862-92df-4451-a323-e0a1ccd37ac1
+		sourceLineageTag: City
+		summarizeBy: none
+		sourceColumn: City
+
+		annotation SummarizationSetBy = Automatic
+
+	column WarehouseType
+		dataType: string
+		lineageTag: b3ea29ea-ae62-4819-93f0-2957b256d8bc
+		sourceLineageTag: WarehouseType
+		summarizeBy: none
+		sourceColumn: WarehouseType
+
+		annotation SummarizationSetBy = Automatic
+
+	column SnapshotYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 28ebdff8-c82e-41a7-a630-6ea335239384
+		sourceLineageTag: SnapshotYear
+		summarizeBy: sum
+		sourceColumn: SnapshotYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column SnapshotMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: b80c98cc-6e63-4f9d-8655-0456bab32885
+		sourceLineageTag: SnapshotMonth
+		summarizeBy: sum
+		sourceColumn: SnapshotMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_inventory = entity
+		mode: directLake
+		source
+			entityName: gold_inventory
+			schemaName: dbo
+			expressionSource: 'DirectLake - gold_lakehouse'
+

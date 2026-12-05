@@ -1,0 +1,167 @@
+table gold_financials
+	lineageTag: a2d6bfeb-be25-4b58-8361-1a234a45f3a6
+	sourceLineageTag: [dbo].[gold_financials]
+
+	column GLEntryNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 265bd11b-a99c-470a-a3e9-75703e1b07b8
+		sourceLineageTag: GLEntryNumber
+		summarizeBy: sum
+		sourceColumn: GLEntryNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostingDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 374cc007-68db-451a-80c3-d27f3a511e85
+		sourceLineageTag: PostingDate
+		summarizeBy: none
+		sourceColumn: PostingDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostingDateKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f758b212-d158-4c81-82bd-43e67f94c361
+		sourceLineageTag: PostingDateKey
+		summarizeBy: none
+		sourceColumn: PostingDateKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostingYear
+		dataType: int64
+		formatString: 0
+		lineageTag: 193c486f-f246-4c07-bdee-088bd8a44a7d
+		sourceLineageTag: PostingYear
+		summarizeBy: sum
+		sourceColumn: PostingYear
+
+		annotation SummarizationSetBy = Automatic
+
+	column PostingMonth
+		dataType: int64
+		formatString: 0
+		lineageTag: 1b95df7f-9252-49a5-8e23-1b822a38dbbb
+		sourceLineageTag: PostingMonth
+		summarizeBy: sum
+		sourceColumn: PostingMonth
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocumentNumber
+		dataType: string
+		lineageTag: 4b3af6bd-0434-447e-aaac-1107f2d9ca0b
+		sourceLineageTag: DocumentNumber
+		summarizeBy: none
+		sourceColumn: DocumentNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column DocumentType
+		dataType: string
+		lineageTag: 457cd819-b252-4ccc-90a4-42bfb332599d
+		sourceLineageTag: DocumentType
+		summarizeBy: none
+		sourceColumn: DocumentType
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c9270b2-b97b-47eb-b03f-3fd7193b846b
+		sourceLineageTag: CustomerKey
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierKey
+		dataType: int64
+		formatString: 0
+		lineageTag: f15de5af-8583-4901-9f69-e4f8201c05b0
+		sourceLineageTag: SupplierKey
+		summarizeBy: none
+		sourceColumn: SupplierKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 92550901-4ada-4553-8a35-c60996d62fed
+		sourceLineageTag: ItemKey
+		summarizeBy: none
+		sourceColumn: ItemKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 97938022-622f-4a65-b688-734e3aeee1bd
+		sourceLineageTag: AccountKey
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 1392e1ef-7550-43f8-af2e-1a9904337edc
+		sourceLineageTag: AccountNumber
+		summarizeBy: sum
+		sourceColumn: AccountNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountName
+		dataType: string
+		lineageTag: c2b16b9a-0b49-4e32-bbea-f962fd672b26
+		sourceLineageTag: AccountName
+		summarizeBy: none
+		sourceColumn: AccountName
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountGroup
+		dataType: string
+		lineageTag: 652eb073-a9f1-4a67-967a-e506c9370790
+		sourceLineageTag: AccountGroup
+		summarizeBy: none
+		sourceColumn: AccountGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountCategory
+		dataType: string
+		lineageTag: 9ca1167d-a742-4dbb-ae9e-5cf0998e122d
+		sourceLineageTag: AccountCategory
+		summarizeBy: none
+		sourceColumn: AccountCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Amount
+		dataType: double
+		lineageTag: 3a0477cd-5846-412c-a459-bd3c60cdbd70
+		sourceLineageTag: Amount
+		summarizeBy: sum
+		sourceColumn: Amount
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition gold_financials = entity
+		mode: directLake
+		source
+			entityName: gold_financials
+			schemaName: dbo
+			expressionSource: 'DirectLake - gold_lakehouse'
+

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "Nordic_Foods_Semantic_Model"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "7ccd38e1-b945-8d75-4916-24a434b04c89"
+  }
+}

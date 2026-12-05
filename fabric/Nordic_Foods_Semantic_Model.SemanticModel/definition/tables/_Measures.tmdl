@@ -1,0 +1,216 @@
+table _Measures
+	lineageTag: b17d3f03-ea58-4d8a-84fc-05e63d6ff733
+
+	measure Revenue = ```
+			
+			SUM ( gold_sales_detail[NetAmount] )
+			
+			```
+		displayFolder: Sales
+		lineageTag: b9679c83-0470-4b62-bd4f-8674b14ba165
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure COGS = ```
+			
+			-CALCULATE (
+			    SUM ( gold_financials[Amount] ),
+			    gold_d_chart_of_accounts[AccountGroup] = "COGS"
+			)
+			
+			```
+		displayFolder: Finance
+		lineageTag: 7e1d827b-3e05-4ead-96da-bf87b413b27a
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure EBITDA = ```
+			
+			[Gross Margin] - [Operating Expenses]
+			
+			```
+		displayFolder: Finance
+		lineageTag: 6a89893f-54c9-4b2c-9173-d08973e7bfc7
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Margin' = ```
+			
+			[Revenue] - [COGS]
+			
+			```
+		displayFolder: Sales
+		lineageTag: 54d4ebed-fe4a-4a81-9bb6-c328fee4c377
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gross Margin %' = ```
+			
+			DIVIDE ( [Gross Margin], [Revenue] )
+			
+			```
+		displayFolder: Sales
+		lineageTag: 4f0c468b-c4bd-449a-a363-200d00fb144b
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Discount' = ```
+			
+			SUM ( gold_sales_detail[DiscountAmount] )
+			
+			```
+		displayFolder: Sales
+		lineageTag: 977066ad-5eb1-42fe-8abb-df6037f390b4
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Sales Quantity' = ```
+			
+			SUM ( gold_sales_detail[Quantity] )
+			
+			```
+		formatString: 0
+		displayFolder: Sales
+		lineageTag: c62b7e02-0dcf-43e3-a1f1-73d46d4f1b6e
+
+		changedProperty = Name
+
+	measure 'Purchase Quantity' = ```
+			
+			SUM ( gold_purchasing[Quantity] )
+			
+			```
+		formatString: 0
+		displayFolder: Purchasing
+		lineageTag: dce8e656-2396-4c95-91bd-3e2490c93dab
+
+		changedProperty = Name
+
+	measure 'Operating Expenses' = ```
+			
+			-CALCULATE (
+			    SUM ( gold_financials[Amount] ),
+			    gold_d_chart_of_accounts[AccountGroup] = "Operating Expenses"
+			)
+			
+			```
+		displayFolder: Finance
+		lineageTag: 5206bcbf-fe11-4baf-947c-be28df17f0c3
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Expired Inventory Value' = ```
+			
+			CALCULATE (
+			    [Inventory Value],
+			    gold_inventory[ExpiryStatus] = "EXPIRED"
+			)
+			
+			```
+		displayFolder: Inventory
+		lineageTag: d5413cef-a17f-41da-82ac-09a051a1f3bf
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Expiring Soon Inventory Value' = ```
+			
+			CALCULATE (
+			    [Inventory Value],
+			    gold_inventory[ExpiryStatus] = "EXPIRING SOON"
+			)
+			
+			```
+		displayFolder: Inventory
+		lineageTag: c5b4a4bb-5ba2-46c6-bcad-c02d8e8a8fb6
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Inventory Quantity' = ```
+			
+			SUM ( gold_inventory[QuantityOnHand] )
+			
+			```
+		displayFolder: Inventory
+		lineageTag: a958882f-33b6-4a6b-903f-da8b0b080988
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Inventory Value' = ```
+			
+			SUM ( gold_inventory[InventoryValue] )
+			
+			```
+		displayFolder: Inventory
+		lineageTag: a410229f-79ea-479c-9051-d2d5a4fcabb5
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Recall Inventory Value' = ```
+			
+			CALCULATE (
+			    [Inventory Value],
+			    gold_inventory[ExpiryStatus] = "RECALL"
+			)
+			
+			```
+		displayFolder: Inventory
+		lineageTag: 16216b5f-bfea-4d9a-bace-37e90e5ec24d
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Purchases' = ```
+			
+			SUM ( gold_purchasing[LineAmount] )
+			
+			```
+		displayFolder: Purchasing
+		lineageTag: 1ef21a2e-ffe2-4428-b73f-23c07224ecb6
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Placeholder
+		lineageTag: ffb2d29a-d5d0-4335-814b-d17fbb1a3e25
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Placeholder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = calculated
+		mode: import
+		source =
+				
+				DATATABLE (
+				    "Placeholder",
+				    STRING,
+				    { { "" } }
+				)
+
+	annotation PBI_Id = 264508223d0242898c427504ec3851c8
+

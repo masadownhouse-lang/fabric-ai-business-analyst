@@ -1,0 +1,118 @@
+table gold_d_lot
+	lineageTag: 60376525-9109-4d40-b210-75e8ef63f29c
+	sourceLineageTag: [dbo].[gold_d_lot]
+
+	column LotKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 8daea964-fee8-45e5-8b8e-80ed62ab5fb4
+		sourceLineageTag: LotKey
+		summarizeBy: count
+		sourceColumn: LotKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column LotNumber
+		dataType: string
+		lineageTag: d4cfdd3e-0d6d-4557-a6d9-07afa8ee62b0
+		sourceLineageTag: LotNumber
+		summarizeBy: none
+		sourceColumn: LotNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column ItemKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 43cfaef8-c676-44a5-abbf-de128363c6e7
+		sourceLineageTag: ItemKey
+		summarizeBy: none
+		sourceColumn: ItemKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 1fc5949c-7a4b-4eb5-9385-cfa6f0861213
+		sourceLineageTag: SupplierKey
+		summarizeBy: count
+		sourceColumn: SupplierKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductionDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 37de7016-85bd-4384-bb51-d8099b61ae0a
+		sourceLineageTag: ProductionDate
+		summarizeBy: none
+		sourceColumn: ProductionDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ExpiryDate
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 616c122d-114b-4aed-88fc-5e473957bf1d
+		sourceLineageTag: ExpiryDate
+		summarizeBy: none
+		sourceColumn: ExpiryDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShelfLifeDays
+		dataType: int64
+		formatString: 0
+		lineageTag: b4f303b0-1d27-4fcf-b613-254410bde266
+		sourceLineageTag: ShelfLifeDays
+		summarizeBy: sum
+		sourceColumn: ShelfLifeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecallFlag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 69969fbc-12e9-4e2b-a80a-c59b43a24a7b
+		sourceLineageTag: RecallFlag
+		summarizeBy: none
+		sourceColumn: RecallFlag
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecallDate
+		dataType: string
+		lineageTag: be40c822-e682-45f3-8c60-8ca272d24b67
+		sourceLineageTag: RecallDate
+		summarizeBy: none
+		sourceColumn: RecallDate
+
+		annotation SummarizationSetBy = Automatic
+
+	column RecallReason
+		dataType: string
+		lineageTag: 2f39ea37-aeb4-42e6-b9c3-614cf5d6b707
+		sourceLineageTag: RecallReason
+		summarizeBy: none
+		sourceColumn: RecallReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column DaysToExpiry
+		dataType: int64
+		formatString: 0
+		lineageTag: 563333f4-58a3-4b45-98e7-823aae1f869b
+		sourceLineageTag: DaysToExpiry
+		summarizeBy: sum
+		sourceColumn: DaysToExpiry
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_d_lot = entity
+		mode: directLake
+		source
+			entityName: gold_d_lot
+			schemaName: dbo
+			expressionSource: 'DirectLake - gold_lakehouse'
+

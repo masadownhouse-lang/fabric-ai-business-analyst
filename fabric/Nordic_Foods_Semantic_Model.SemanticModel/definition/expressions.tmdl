@@ -1,0 +1,11 @@
+expression 'DirectLake - gold_lakehouse' =
+		let
+		    Source = AzureStorage.DataLake("https://onelake.dfs.fabric.microsoft.com/0c94de57-e2a9-43b8-b434-39b714e56a44/42fe6a59-535b-49eb-89be-e58388ee0ee2", [HierarchicalNavigation=true])
+		in
+		    Source
+	lineageTag: cc4d2a43-29f5-4e20-b928-3dd2afe15821
+
+	annotation PBI_IncludeFutureArtifacts = False
+
+	annotation PBI_RemovedChildren = [{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[gold_procurement]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[gold_kpis]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[f_gl_entry]"}},"objectType":"Table"},{"remoteItemId":{"analysisServicesObject":{"sourceName":null,"sourceLineageTag":"[dbo].[gold_sales]"}},"objectType":"Table"}]
+

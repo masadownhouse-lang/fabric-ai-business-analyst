@@ -1,0 +1,77 @@
+table gold_d_customer
+	lineageTag: badeba0a-1db1-4184-a38a-0f2c7ef73dd3
+	sourceLineageTag: [dbo].[gold_d_customer]
+
+	column CustomerKey
+		dataType: int64
+		formatString: 0
+		lineageTag: 56d4d90e-89f0-4f16-a2fe-1c8e2081e343
+		sourceLineageTag: CustomerKey
+		summarizeBy: none
+		sourceColumn: CustomerKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerNumber
+		dataType: string
+		lineageTag: 4d3c0a28-6bc2-4a3f-89d6-aaead1571ad9
+		sourceLineageTag: CustomerNumber
+		summarizeBy: none
+		sourceColumn: CustomerNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column CustomerName
+		dataType: string
+		lineageTag: 2dcad7eb-ac3e-461e-9aae-4a093b525365
+		sourceLineageTag: CustomerName
+		summarizeBy: none
+		sourceColumn: CustomerName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: 30daf85e-0a66-4431-8cb9-0bcc00dd6149
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column Segment
+		dataType: string
+		lineageTag: 75104749-0cbf-46f8-ade9-850c55edb303
+		sourceLineageTag: Segment
+		summarizeBy: none
+		sourceColumn: Segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column PaymentTermsDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 48e23e1b-494f-43e3-9f49-ccfad8aaf960
+		sourceLineageTag: PaymentTermsDays
+		summarizeBy: sum
+		sourceColumn: PaymentTermsDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e3656d70-34a0-45bd-a911-0796a5b51803
+		sourceLineageTag: IsActive
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_d_customer = entity
+		mode: directLake
+		source
+			entityName: gold_d_customer
+			schemaName: dbo
+			expressionSource: 'DirectLake - gold_lakehouse'
+

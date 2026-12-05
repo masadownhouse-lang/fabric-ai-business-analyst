@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["DirectLake - gold_lakehouse"]
+
+annotation PBI_ProTooling = ["DirectLakeOnOneLakeInWeb","WebModelingEdit","TMDLView_Desktop"]
+
+ref table gold_financials
+ref table gold_inventory
+ref table gold_purchasing
+ref table gold_d_chart_of_accounts
+ref table gold_d_customer
+ref table gold_d_date
+ref table gold_d_item
+ref table gold_d_lot
+ref table gold_d_supplier
+ref table gold_d_warehouse
+ref table gold_sales_detail
+ref table _Measures
+

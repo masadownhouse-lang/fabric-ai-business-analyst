@@ -39,9 +39,7 @@ print("Starting Gold Financials generation...")
 # 1. READ SILVER TABLES
 # ============================================================
 
-df_gl = spark.read.table(
-    "silver_lakehouse.dbo.f_gl_entry"
-)
+df_gl = spark.read.table("silver_lakehouse.dbo.f_gl_entry_rebuilt")
 
 df_coa = spark.read.table(
     "silver_lakehouse.dbo.d_chart_of_accounts"

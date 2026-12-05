@@ -1,0 +1,77 @@
+table gold_d_supplier
+	lineageTag: 683e8529-4032-4e4b-816c-fa2849d93c42
+	sourceLineageTag: [dbo].[gold_d_supplier]
+
+	column SupplierKey
+		dataType: int64
+		formatString: 0
+		lineageTag: aa191777-fabd-47de-97e1-297196145dbb
+		sourceLineageTag: SupplierKey
+		summarizeBy: none
+		sourceColumn: SupplierKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierNumber
+		dataType: string
+		lineageTag: 25916fd0-5e44-42df-a53a-37f2f2204a62
+		sourceLineageTag: SupplierNumber
+		summarizeBy: none
+		sourceColumn: SupplierNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierName
+		dataType: string
+		lineageTag: 03c83b5b-46b4-4130-8ee8-876fc3515c1b
+		sourceLineageTag: SupplierName
+		summarizeBy: none
+		sourceColumn: SupplierName
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplierCategory
+		dataType: string
+		lineageTag: 6ee89cef-7856-4fda-8340-069635b3b710
+		sourceLineageTag: SupplierCategory
+		summarizeBy: none
+		sourceColumn: SupplierCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column Country
+		dataType: string
+		lineageTag: fe785e78-f8da-47ff-bd23-f2dd58c28f45
+		sourceLineageTag: Country
+		summarizeBy: none
+		sourceColumn: Country
+
+		annotation SummarizationSetBy = Automatic
+
+	column LeadTimeDays
+		dataType: int64
+		formatString: 0
+		lineageTag: 101e27e7-39a0-4637-8742-072ad1845317
+		sourceLineageTag: LeadTimeDays
+		summarizeBy: sum
+		sourceColumn: LeadTimeDays
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c1d52ee6-30bb-4bb8-8349-946b7e8964d9
+		sourceLineageTag: IsActive
+		summarizeBy: none
+		sourceColumn: IsActive
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_d_supplier = entity
+		mode: directLake
+		source
+			entityName: gold_d_supplier
+			schemaName: dbo
+			expressionSource: 'DirectLake - gold_lakehouse'
+

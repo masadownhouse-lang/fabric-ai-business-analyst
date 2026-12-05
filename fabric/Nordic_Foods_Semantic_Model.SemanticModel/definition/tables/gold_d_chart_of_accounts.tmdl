@@ -1,0 +1,77 @@
+table gold_d_chart_of_accounts
+	lineageTag: cc915069-1fe8-42ec-9d73-8608bf06fcc7
+	sourceLineageTag: [dbo].[gold_d_chart_of_accounts]
+
+	column AccountKey
+		dataType: int64
+		formatString: 0
+		lineageTag: ddff4eda-d478-44c8-af85-d20ae9f3381a
+		sourceLineageTag: AccountKey
+		summarizeBy: none
+		sourceColumn: AccountKey
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountNumber
+		dataType: int64
+		formatString: 0
+		lineageTag: 4f928b06-af91-4d8d-b40c-738c9372657a
+		sourceLineageTag: AccountNumber
+		summarizeBy: none
+		sourceColumn: AccountNumber
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountName
+		dataType: string
+		lineageTag: b5de691d-0a2f-4813-b1a2-9786b476cd17
+		sourceLineageTag: AccountName
+		summarizeBy: none
+		sourceColumn: AccountName
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountGroup
+		dataType: string
+		lineageTag: 618d664c-5866-4147-a50a-a7334859279b
+		sourceLineageTag: AccountGroup
+		summarizeBy: none
+		sourceColumn: AccountGroup
+
+		annotation SummarizationSetBy = Automatic
+
+	column AccountCategory
+		dataType: string
+		lineageTag: 548945fd-f7f9-428c-b7cd-62b517f1b2b2
+		sourceLineageTag: AccountCategory
+		summarizeBy: none
+		sourceColumn: AccountCategory
+
+		annotation SummarizationSetBy = Automatic
+
+	column StatementType
+		dataType: string
+		lineageTag: f5347d2d-2ec0-4e38-8135-c5cd58d36670
+		sourceLineageTag: StatementType
+		summarizeBy: none
+		sourceColumn: StatementType
+
+		annotation SummarizationSetBy = Automatic
+
+	column EBITDAImpact
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8104e4e5-697d-43fd-b48e-4e5933a349fd
+		sourceLineageTag: EBITDAImpact
+		summarizeBy: none
+		sourceColumn: EBITDAImpact
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_d_chart_of_accounts = entity
+		mode: directLake
+		source
+			entityName: gold_d_chart_of_accounts
+			schemaName: dbo
+			expressionSource: 'DirectLake - gold_lakehouse'
+
